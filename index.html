@@ -131,6 +131,30 @@
     .qr-wrap{background:linear-gradient(120deg,#171d32,#173641);border-color:#354157}.qr-wrap:after{background:#a393ff17}.qr-wrap .section-kicker{color:#a8edda!important}.qr-wrap p{color:#c2ccdc}.qr-note{color:#a4b1c4!important}.qr-image{background:#fff}.footer{background:#0b1019;border-color:#263246;color:#8997ac}.footer strong{color:#edf2fa}.toast{background:#e2ddff;color:#17172b;box-shadow:0 18px 42px #0008}
     .booking-section{background:linear-gradient(180deg,#101824,#0c121d)}.booking-copy p{color:#a9b6ca}.booking-benefits{color:#d3dce8}.booking-benefits b{background:#1c3831;color:#8bdfb9}.booking-panel{background:#151f2d;border-color:#2c3b50;box-shadow:0 20px 55px #0005}.booking-panel h3{color:#edf2fa}.booking-privacy{color:#9eacc0}.booking-note{background:#101925;color:#bfcbda}.booking-note strong{color:#f0f3fa}
     :focus-visible{outline:3px solid #a393ff;outline-offset:3px}
+    /* Accessible, responsive video controls. Native controls remain available. */
+    #video{padding-bottom:0}
+    #video .video-wrap{max-width:900px;min-width:0}
+    #video-title{margin:8px 0 22px}
+    .video-frame{position:relative;overflow:hidden;border-radius:20px;border:1px solid #33435b;background:#080d16}
+    .video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080d16}
+    .video-start{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;max-width:calc(100% - 24px);width:max-content;padding:14px 20px;border:2px solid #e4dfff;border-radius:18px;background:#a393ff;color:#111525;font-weight:850;font-size:1rem;cursor:pointer;box-shadow:0 12px 40px #0009}
+    .video-start span:first-child{font-size:1.35rem}
+    .video-start:hover{background:#c0b4ff}
+    .video-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .video-actions .btn{min-height:48px;font-size:.88rem;text-align:center}
+    #video [hidden]{display:none!important}
+    .video-note,.video-status{color:var(--muted);font-size:.84rem;margin:10px 0 0}
+    .video-status:empty{display:none}
+    .video-status{color:#ffcf9f}
+    @media(max-width:600px){
+      #video-title{margin-bottom:14px}
+      .video-frame{border-radius:14px}
+      .video-start{min-height:52px;padding:10px 16px;font-size:.9rem;gap:8px}
+      .video-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .video-actions .btn{padding:10px 8px;white-space:normal;line-height:1.3}
+      .video-actions a{grid-column:1/-1}
+    }
+    @media print{#video{display:none!important}}
   </style>
 </head>
 <body>
@@ -148,7 +172,7 @@
         <div class="eyebrow"><i></i> Посмотри, как работает ИИ-поиск</div>
         <h1>Задай вопрос.<br><span class="gradient">Получи ответ.</span></h1>
         <p class="lead">Смотри, как запрос набирается, отправляется ИИ и превращается в понятный ответ. А ниже — научись искать и проверять информацию самостоятельно.</p>
-        <div class="buttons"><a class="btn btn-primary" href="#steps">Как искать <span>↓</span></a><a class="btn btn-secondary" href="#booking">Записаться на консультацию <span>↗</span></a></div>
+        <div class="buttons"><a class="btn btn-primary" href="#video">▶ Смотреть видео</a><a class="btn btn-secondary" href="#steps">Как искать <span>↓</span></a><a class="btn btn-secondary" href="#booking">Записаться на консультацию <span>↗</span></a></div>
         <div class="hero-points"><span><b>✓</b> Понятно с первого раза</span><span><b>✓</b> Ссылки на источники</span><span><b>✓</b> Безопасный поиск</span></div>
       </div>
       <div class="chat-scene" aria-label="Анимированный пример общения с ИИ">
@@ -169,14 +193,24 @@
     </div>
   </section>
 
-  <section class="section" id="video" aria-labelledby="video-title" style="scroll-margin-top:85px;padding-bottom:0">
-    <div class="wrap" style="max-width:900px">
+  <section class="section" id="video" aria-labelledby="video-title">
+    <div class="wrap video-wrap">
       <div class="section-kicker">Видео · 45 секунд</div>
-      <h2 id="video-title" style="margin:8px 0 22px">Как составить запрос для доклада</h2>
-      <video aria-labelledby="video-title" controls playsinline preload="none" poster="./ii-ishi-poster.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#080d16;border:1px solid #33435b">
-        <source src="./ii-ishi.mp4" type="video/mp4">
-        <a href="./ii-ishi.mp4">Скачать ролик с озвучкой</a>
-      </video>
+      <h2 id="video-title">Как составить запрос для доклада</h2>
+      <div class="video-frame">
+        <video id="lessonVideo" aria-labelledby="video-title" controls playsinline preload="metadata" poster="./ii-ishi-poster.jpg" width="1280" height="720">
+          <source src="./ii-ishi.mp4" type="video/mp4">
+          Ваш браузер не поддерживает встроенное видео.
+        </video>
+        <button class="video-start" id="videoStart" type="button" hidden><span aria-hidden="true">▶</span><span id="videoStartLabel">Смотреть видео</span></button>
+      </div>
+      <div class="video-actions">
+        <button class="btn btn-secondary" id="videoMute" type="button" hidden>Выключить звук</button>
+        <button class="btn btn-secondary" id="videoReplay" type="button" hidden>↻ Смотреть заново</button>
+        <a class="btn btn-secondary" href="./ii-ishi.mp4" download>↓ Скачать видео</a>
+      </div>
+      <p class="video-note">На телефоне громкость можно менять боковыми кнопками устройства.</p>
+      <p class="video-status" id="videoStatus" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -281,6 +315,75 @@
 <footer class="footer"><div class="wrap footer-inner"><strong>ИИ Ищи · знания ближе, чем кажутся</strong><span>Искусственный интеллект — твой помощник. Проверяй важное.</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite">Готово!</div>
 <script>
+  // Keep the built-in player usable even if custom controls are unavailable.
+  (() => {
+    const video = document.getElementById('lessonVideo');
+    const start = document.getElementById('videoStart');
+    const startLabel = document.getElementById('videoStartLabel');
+    const mute = document.getElementById('videoMute');
+    const replay = document.getElementById('videoReplay');
+    const status = document.getElementById('videoStatus');
+    let failed = false;
+    let started = false;
+    try { video.volume = 0.8; } catch (_) { /* System volume on some mobile browsers. */ }
+    const syncMute = () => {
+      mute.textContent = video.muted || video.volume === 0 ? 'Включить звук' : 'Выключить звук';
+    };
+    const reportError = () => {
+      failed = true;
+      status.textContent = 'Не удалось загрузить видео. Попробуйте ещё раз или скачайте ролик.';
+      startLabel.textContent = 'Попробовать снова';
+      start.hidden = false;
+    };
+    async function playVideo(restart = false) {
+      status.textContent = '';
+      if (failed || video.error) {
+        failed = false;
+        video.load();
+      }
+      if (restart) {
+        try { video.currentTime = 0; } catch (_) { /* The source may still be loading. */ }
+      }
+      try {
+        await video.play();
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        reportError();
+      }
+    }
+    start.hidden = mute.hidden = replay.hidden = false;
+    start.addEventListener('click', () => playVideo(video.ended));
+    replay.addEventListener('click', () => playVideo(true));
+    mute.addEventListener('click', () => {
+      if (video.muted || video.volume === 0) {
+        if (video.volume === 0) {
+          try { video.volume = 0.8; } catch (_) {}
+        }
+        video.muted = false;
+      } else {
+        video.muted = true;
+      }
+      syncMute();
+    });
+    video.addEventListener('volumechange', syncMute);
+    syncMute();
+    video.addEventListener('playing', () => {
+      started = true;
+      failed = false;
+      start.hidden = true;
+      status.textContent = '';
+    });
+    video.addEventListener('ended', () => {
+      startLabel.textContent = 'Смотреть заново';
+      start.hidden = false;
+    });
+    video.addEventListener('pause', () => {
+      if (!started && !failed) start.hidden = false;
+    });
+    video.addEventListener('error', reportError);
+    video.querySelector('source').addEventListener('error', reportError);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) reportError();
+  })();
   const topic=document.getElementById('topic'),goal=document.getElementById('goal'),audience=document.getElementById('audience'),format=document.getElementById('format'),output=document.getElementById('output'),toast=document.getElementById('toast');
   let toastTimer;
   function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
